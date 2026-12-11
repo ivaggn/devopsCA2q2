@@ -1,0 +1,31 @@
+ 1  deshkoivan05@cloudshell:~/cassandra$ docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+    2  Unable to find image 'cassandra:latest' locally
+    3  latest: Pulling from library/cassandra
+    4  4097850b20b8: Pull complete
+    5  df4ae4e12400: Pull complete
+    6  37fb86c2a767: Pull complete
+    7  4721a043a757: Pull complete
+    8  d3f31ddf50ef: Pull complete
+    9  45891e82debb: Pull complete
+   10  5faca96e106c: Pull complete
+   11  1f006a682a1c: Pull complete
+   12  e8e9f73acd3e: Download complete
+   13  881902b0d784: Download complete
+   14  Digest: sha256:acd754f07c73f3a166bb477354b56ce9a05690c3e5e2aaacc1aab2afddba6436
+   15  Status: Downloaded newer image for cassandra:latest
+   16  d724c63eadf89fa9ebb2c3c9b82e16b4d4298d04e5065bd759bfb64f2734c13b
+   17  deshkoivan05@cloudshell:~/cassandra$
+   18  docker exec -it cassandra-lab cqlsh
+   19  Connection error: ('Unable to connect to any servers', {'127.0.0.1:9042': ConnectionRefusedError(111, "Tried connecting to [('127.0.0.1', 9042)]. Last error: Connection refused")})
+   20  deshkoivan05@cloudshell:~/cassandra$ docker exec -it cassandra-lab cqlsh
+   21  Connection error: ('Unable to connect to any servers', {'127.0.0.1:9042': ConnectionRefusedError(111, "Tried connecting to [('127.0.0.1', 9042)]. Last error: Connection refused")})
+   22  deshkoivan05@cloudshell:~/cassandra$ docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+   23  docker: Error response from daemon: Conflict. The container name "/cassandra-lab" is already in use by container "d724c63eadf89fa9ebb2c3c9b82e16b4d4298d04e5065bd759bfb64f2734c13b". You have to remove (or rename) that container to b>
+   24  Run 'docker run --help' for more information
+   25  deshkoiva
+   26  docker rm -f cassandra-lab
+   27  docker run -d --name ca2mongo -p 27017:27017 mongo:8.0 --replSet rs0
+   28  docker exec ca2mongo mongosh --quiet --eval "rs.initiate({ _id: 'rs0', members: [ { _id: 0, host: 'localhost:27017' } ] })"
+   29  mongosh --quiet --eval "db.hello().setName + ' ' + db.hello().isWritablePrimary"
+   30  ls *.js
+   31  docker run -d --name ca2mongo -p 27017:27017 mongo:8.0 --replSet rs0
