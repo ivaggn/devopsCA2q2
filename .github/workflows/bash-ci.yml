@@ -1,3 +1,6 @@
+on:
+  push:
+      branches: [BASH-CI]
 
 jobs:
   ci-bash:
